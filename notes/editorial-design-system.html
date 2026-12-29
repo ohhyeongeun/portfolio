@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko" id="top">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>읽기 경험에 집중한 에디토리얼 포트폴리오 디자인 토큰 구축기 — Hyeongeun’s Notes</title>
+  <meta name="description" content="최소한의 디자인 토큰과 타이포그래피 위계로 라이트/다크 모드를 설계한 기록." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Sora:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body class="page-layout-post">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-title" href="../index.html">HYEONGEUN’S NOTES</a>
+      <nav class="site-nav-lite" aria-label="Primary">
+        <a href="../about.html">About</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="research-shell">
+    <header class="research-header">
+      <div class="research-kicker">
+        <span class="category-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16M4 12h10M4 18h14" />
+          </svg>
+        </span>
+        <span class="category-kicker">DESIGN SYSTEM</span>
+      </div>
+      <h1 class="research-title">읽기 경험에 집중한 에디토리얼 포트폴리오 디자인 토큰 구축기</h1>
+      <p class="research-meta">Hyeongeun Oh · 2026.11 · 4 min read</p>
+      <p class="research-dek">
+        화려한 모션보다 글과 프로젝트의 밀도가 먼저 읽히는 포트폴리오를 목표로,
+        타이포그래피·여백·컬러 토큰을 최소 단위로 정리한 설계 노트입니다.
+      </p>
+    </header>
+
+    <div class="research-grid">
+      <aside class="research-toc" aria-label="목차">
+        <button class="toc-toggle" type="button" aria-expanded="false">
+          <span>Contents</span>
+          <span data-toc-symbol>+</span>
+        </button>
+        <p class="toc-label">Contents</p>
+        <ul class="toc-list">
+          <li><a href="#principles" class="is-active">1. 설계 원칙</a></li>
+          <li><a href="#tokens">2. 컬러 및 표면 토큰</a></li>
+          <li><a href="#typography">3. 타이포그래피 위계</a></li>
+        </ul>
+      </aside>
+
+      <article class="research-prose">
+        <h2 id="principles">1. 설계 원칙</h2>
+        <p>
+          개발자 포트폴리오에서 가장 오래 남는 인상은 화려한 배경 효과가 아니라 <strong>글의 구조와 시각적 일관성</strong>입니다.
+          제목은 과도하게 굵지 않은 Regular 웨이트의 <code>Sora</code>에 좁은 자간을 주어 깔끔한 리서치 노트 인상을 만들고,
+          포인트 컬러는 인디고 블루 한 가지로 제한했습니다.
+        </p>
+
+        <h2 id="tokens">2. 컬러 및 표면 토큰</h2>
+        <p>
+          라이트 모드와 다크 모드를 별도 스타일시트로 분기하지 않고, CSS 커스텀 프로퍼티만으로 표면·경계선·텍스트 대비를 일괄 전환합니다.
+        </p>
+
+        <div class="code-block-wrap">
+          <div class="code-block-header">
+            <span>tokens.css</span>
+            <button class="copy-btn" type="button" data-copy-code>Copy</button>
+          </div>
+          <pre><code>:root {
+  --page: #ffffff;
+  --ink: #111111;
+  --muted: #5f6672;
+  --accent: #3f41ff;
+  --line: rgba(17, 17, 17, 0.11);
+}</code></pre>
+        </div>
+
+        <h2 id="typography">3. 타이포그래피 위계</h2>
+        <p>
+          본문 컬럼 폭은 <code>760px</code>, 홈 셸은 <code>980px</code>로 제한해 대형 모니터에서도 시선 이동이 피로하지 않도록 설계했습니다.
+          모바일(<code>&lt;= 860px</code>)에서는 좌측 목차가 상단 고정 아코디언 드로어로 전환되어 긴 글을 읽을 때도 현재 위치를 잃지 않습니다.
+        </p>
+
+        <nav class="article-nav" aria-label="다른 글 이동">
+          <a class="inline-link" href="../index.html">← All Notes</a>
+          <a class="inline-link" href="agent-orchestration.html">Prev: 멀티 에이전트 상태 격리 →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <a class="back-to-top" href="#top">↑ BACK TO TOP</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

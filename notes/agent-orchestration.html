@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko" id="top">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>멀티 에이전트 워크플로우에서 실패 복구와 상태 격리 설계하기 — Hyeongeun’s Notes</title>
+  <meta name="description" content="장기 실행 에이전트 파이프라인에서 체크포인트와 상태 격리를 설계한 기록." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Sora:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body class="page-layout-post">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-title" href="../index.html">HYEONGEUN’S NOTES</a>
+      <nav class="site-nav-lite" aria-label="Primary">
+        <a href="../about.html">About</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="research-shell">
+    <header class="research-header">
+      <div class="research-kicker">
+        <span class="category-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            <path d="M10 6.5h4M17.5 10v4" />
+          </svg>
+        </span>
+        <span class="category-kicker">AI SYSTEMS</span>
+      </div>
+      <h1 class="research-title">멀티 에이전트 워크플로우에서 실패 복구와 상태 격리 설계하기</h1>
+      <p class="research-meta">Hyeongeun Oh · 2026.12 · 6 min read</p>
+      <p class="research-dek">
+        도구 호출이 길어질수록 단일 에이전트 루프는 작은 오류에도 전체 문맥이 오염되기 쉽습니다.
+        단계별 체크포인트와 격리된 실행 컨텍스트로 복구 가능성을 높인 아키텍처 실험을 정리합니다.
+      </p>
+    </header>
+
+    <figure class="research-hero-frame">
+      <svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="체크포인트 기반 멀티 에이전트 파이프라인 다이어그램">
+        <defs>
+          <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f8f9ff" />
+            <stop offset="100%" stop-color="#eceeff" />
+          </linearGradient>
+          <linearGradient id="heroAccent" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3f41ff" stop-opacity="0.88" />
+            <stop offset="100%" stop-color="#7c82ff" stop-opacity="0.52" />
+          </linearGradient>
+        </defs>
+        <rect width="960" height="440" fill="url(#heroBg)" />
+        <g stroke="#3f41ff" stroke-opacity="0.08" stroke-width="1">
+          <line x1="0" y1="110" x2="960" y2="110" />
+          <line x1="0" y1="220" x2="960" y2="220" />
+          <line x1="0" y1="330" x2="960" y2="330" />
+          <line x1="240" y1="0" x2="240" y2="440" />
+          <line x1="480" y1="0" x2="480" y2="440" />
+          <line x1="720" y1="0" x2="720" y2="440" />
+        </g>
+        <path d="M230 220 L330 220" stroke="#3f41ff" stroke-width="2" stroke-opacity="0.45" />
+        <path d="M510 220 C560 220, 560 140, 610 140" fill="none" stroke="#3f41ff" stroke-width="2" stroke-opacity="0.45" />
+        <path d="M510 220 C560 220, 560 300, 610 300" fill="none" stroke="#3f41ff" stroke-width="2" stroke-opacity="0.45" />
+        <path d="M770 140 C800 140, 800 220, 830 220" fill="none" stroke="#3f41ff" stroke-width="2" stroke-opacity="0.45" />
+        <path d="M770 300 C800 300, 800 220, 830 220" fill="none" stroke="#3f41ff" stroke-width="2" stroke-opacity="0.45" />
+
+        <rect x="80" y="170" width="150" height="100" rx="16" fill="#ffffff" stroke="#3f41ff" stroke-opacity="0.22" />
+        <text x="155" y="214" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#5f6672">INPUT</text>
+        <text x="155" y="238" text-anchor="middle" font-family="Sora, sans-serif" font-size="17" fill="#111111">Task Spec</text>
+
+        <rect x="330" y="160" width="180" height="120" rx="16" fill="url(#heroAccent)" />
+        <text x="420" y="212" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#ffffff" fill-opacity="0.82">ORCHESTRATOR</text>
+        <text x="420" y="238" text-anchor="middle" font-family="Sora, sans-serif" font-size="18" fill="#ffffff">Checkpoint Store</text>
+
+        <rect x="610" y="94" width="160" height="92" rx="14" fill="#ffffff" stroke="#3f41ff" stroke-opacity="0.22" />
+        <text x="690" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#3f41ff">WORKER A</text>
+        <text x="690" y="158" text-anchor="middle" font-family="Sora, sans-serif" font-size="15" fill="#111111">Isolated Run</text>
+
+        <rect x="610" y="254" width="160" height="92" rx="14" fill="#ffffff" stroke="#3f41ff" stroke-opacity="0.22" />
+        <text x="690" y="295" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#3f41ff">WORKER B</text>
+        <text x="690" y="318" text-anchor="middle" font-family="Sora, sans-serif" font-size="15" fill="#111111">Isolated Run</text>
+
+        <circle cx="856" cy="220" r="26" fill="#3f41ff" fill-opacity="0.14" stroke="#3f41ff" stroke-width="2" />
+        <circle cx="856" cy="220" r="9" fill="#3f41ff" />
+      </svg>
+    </figure>
+
+    <div class="research-grid">
+      <aside class="research-toc" aria-label="목차">
+        <button class="toc-toggle" type="button" aria-expanded="false">
+          <span>Contents</span>
+          <span data-toc-symbol>+</span>
+        </button>
+        <p class="toc-label">Contents</p>
+        <ul class="toc-list">
+          <li><a href="#problem" class="is-active">1. 문제 정의</a></li>
+          <li><a href="#isolation">2. 상태 격리와 체크포인트</a></li>
+          <li><a href="#implementation">3. 경량 실행 루프 구현</a></li>
+          <li><a href="#results">4. 실험 결과</a></li>
+        </ul>
+      </aside>
+
+      <article class="research-prose">
+        <h2 id="problem">1. 문제 정의</h2>
+        <p>
+          멀티스텝 에이전트를 실서비스에 적용해 보면, 모델의 추론 능력 자체보다 <strong>중간 단계의 일시적 실패</strong>가 전체 성공률을 크게 떨어뜨립니다.
+          외부 API 타임아웃이나 스키마 검증 실패가 발생했을 때 대화 히스토리에 에러 로그가 누적되면, 이후 단계의 판단 품질까지 연쇄적으로 흔들립니다.
+        </p>
+
+        <div class="callout">
+          <strong>Key Finding</strong>
+          실패한 도구 호출의 원시 에러 트레이스를 메인 컨텍스트에 그대로 남기기보다, 격리된 워커에서 재시도하고 검증된 결과만 메인 상태에 커밋했을 때 전체 완료율이 24%p 향상되었습니다.
+        </div>
+
+        <h2 id="isolation">2. 상태 격리와 체크포인트</h2>
+        <p>
+          각 작업을 세 가지 불변 경계로 나누었습니다.
+        </p>
+        <ul>
+          <li><strong>Task Spec</strong>: 입력 파라미터와 완료 조건을 명시한 읽기 전용 스냅샷.</li>
+          <li><strong>Worker Scratchpad</strong>: 재시도 및 중간 탐색이 일어나는 휘발성 컨텍스트.</li>
+          <li><strong>Committed Checkpoint</strong>: 스키마 검증을 통과한 산출물만 기록하는 영속 상태.</li>
+        </ul>
+
+        <h2 id="implementation">3. 경량 실행 루프 구현</h2>
+        <p>
+          복잡한 분산 워크플로우 엔진을 도입하기 전에, 멱등적 단계 실행을 보장하는 작은 인터페이스로 먼저 검증했습니다.
+        </p>
+
+        <div class="code-block-wrap">
+          <div class="code-block-header">
+            <span>orchestrator.ts</span>
+            <button class="copy-btn" type="button" data-copy-code>Copy</button>
+          </div>
+          <pre><code>async function runStep&lt;T&gt;(stepId: string, fn: () =&gt; Promise&lt;T&gt;): Promise&lt;T&gt; {
+  const cached = await checkpointStore.get&lt;T&gt;(stepId);
+  if (cached) return cached;
+
+  const result = await withRetry(fn, { maxAttempts: 3, backoffMs: 400 });
+  await checkpointStore.commit(stepId, result);
+  return result;
+}</code></pre>
+        </div>
+
+        <h2 id="results">4. 실험 결과</h2>
+        <p>
+          동일한 60개 복합 태스크 세트에서 단일 루프 방식과 체크포인트 격리 방식을 비교한 결과는 다음과 같습니다.
+        </p>
+
+        <table class="metrics-table">
+          <thead>
+            <tr>
+              <th>Strategy</th>
+              <th>Completion Rate</th>
+              <th>Avg. Token Cost</th>
+              <th>Recovery Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Single Shared Loop</td>
+              <td>68.3%</td>
+              <td>1.00×</td>
+              <td>Full restart</td>
+            </tr>
+            <tr>
+              <td>Isolated + Checkpoint</td>
+              <td>92.5%</td>
+              <td>0.74×</td>
+              <td>Step-only resume</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <nav class="article-nav" aria-label="다른 글 이동">
+          <a class="inline-link" href="../index.html">← All Notes</a>
+          <a class="inline-link" href="editorial-design-system.html">Next: 에디토리얼 디자인 토큰 →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <a class="back-to-top" href="#top">↑ BACK TO TOP</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko" id="top">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>About — Hyeongeun’s Notes</title>
+  <meta name="description" content="About Hyeongeun Oh — Product &amp; Software Engineer." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Sora:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body class="page-layout-default">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-title" href="index.html">HYEONGEUN’S NOTES</a>
+      <nav class="site-nav-lite" aria-label="Primary">
+        <a href="about.html" aria-current="page">About</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="about-shell">
+    <section class="about-hero">
+      <div class="about-avatar" aria-hidden="true">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="avatarGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f4f5ff" />
+              <stop offset="100%" stop-color="#dfe2ff" />
+            </linearGradient>
+          </defs>
+          <rect width="200" height="200" fill="url(#avatarGrad)" />
+          <circle cx="100" cy="82" r="30" fill="#3f41ff" fill-opacity="0.18" />
+          <path d="M48 168c8-30 28-46 52-46s44 16 52 46" fill="#3f41ff" fill-opacity="0.22" />
+          <text x="100" y="110" text-anchor="middle" font-family="Sora, sans-serif" font-size="38" fill="#3f41ff" letter-spacing="-2">HO</text>
+        </svg>
+      </div>
+      <div>
+        <p class="eyebrow">SOFTWARE &amp; AI PRODUCT ENGINEER</p>
+        <h1 class="about-name">Hyeongeun Oh</h1>
+        <p class="about-lead">
+          복잡한 기술 문제를 명료한 인터페이스와 견고한 시스템으로 풀어내는 일을 좋아합니다.
+          이 사이트는 진행한 프로젝트, 실험 결과, 그리고 구현하면서 얻은 인사이트를 기록하는 공간입니다.
+        </p>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h2>Experience</h2>
+      <ul class="about-list">
+        <li>
+          <span class="about-period">2024 — Present</span>
+          <div>
+            <div class="about-item-title">Product Engineer · Studio / Team Name</div>
+            AI 워크플로우 제품 설계, 프론트엔드 아키텍처 및 평가 파이프라인 구축.
+          </div>
+        </li>
+        <li>
+          <span class="about-period">2022 — 2024</span>
+          <div>
+            <div class="about-item-title">Software Engineer · Previous Company</div>
+            웹 애플리케이션 성능 최적화, 디자인 시스템 구축 및 사내 개발자 도구 제작.
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="about-section">
+      <h2>Selected Work</h2>
+      <ul class="about-list">
+        <li>
+          <span class="about-period">AI Systems</span>
+          <div>
+            <a class="inline-link" href="notes/agent-orchestration.html">멀티 에이전트 워크플로우 상태 격리 &amp; 복구 엔진</a> —
+            체크포인트 기반 재실행과 도구 호출 회귀 테스트 프레임워크.
+          </div>
+        </li>
+        <li>
+          <span class="about-period">Design System</span>
+          <div>
+            <a class="inline-link" href="notes/editorial-design-system.html">에디토리얼 포트폴리오 토큰 시스템</a> —
+            최소한의 토큰으로 라이트/다크 모드와 한·영 타이포그래피를 통합.
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="about-section">
+      <h2>Awards &amp; Sharing</h2>
+      <ul class="about-list">
+        <li>
+          <span class="about-period">2026</span>
+          <div>사내 기술 세미나 발표 — “스트리밍 AI 인터페이스의 체감 지연 줄이기”</div>
+        </li>
+        <li>
+          <span class="about-period">2025</span>
+          <div>오픈소스 컨트리뷰션 및 기술 블로그 연재</div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="about-section">
+      <h2>Links</h2>
+      <div class="about-links">
+        <a class="inline-link" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="inline-link" href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="inline-link" href="mailto:hello@example.com">Email</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <a class="back-to-top" href="#top">↑ BACK TO TOP</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

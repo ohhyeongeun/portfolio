@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko" id="top">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Hyeongeun’s Notes — Engineering &amp; Product Portfolio</title>
+  <meta name="description" content="Experiments, engineering notes, and product systems built from curiosity." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Sora:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body class="page-layout-home">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <nav class="site-nav-lite" aria-label="Primary">
+        <a href="about.html">About</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 전환"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="home-shell">
+    <section class="home-intro" aria-labelledby="home-title">
+      <p class="eyebrow">HYEONGEUN OH</p>
+      <h1 id="home-title" class="page-heading">Hyeongeun’s Notes</h1>
+      <p class="home-copy">
+        호기심에서 시작한 프로덕트 실험, 시스템 아키텍처, 그리고 구현 기록을 정리합니다.
+      </p>
+    </section>
+
+    <section class="post-index" id="posts" aria-label="Featured works and notes">
+      <div class="post-featured-grid">
+        <!-- Featured Card 1 -->
+        <article class="post-featured-card">
+          <a class="post-featured-link" href="notes/agent-orchestration.html">
+            <div class="post-featured-media" aria-hidden="true">
+              <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f8f9ff" />
+                    <stop offset="100%" stop-color="#eef0ff" />
+                  </linearGradient>
+                  <linearGradient id="glass1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+                    <stop offset="100%" stop-color="#dfe3ff" stop-opacity="0.58" />
+                  </linearGradient>
+                  <linearGradient id="indigo1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#3f41ff" stop-opacity="0.9" />
+                    <stop offset="100%" stop-color="#7c82ff" stop-opacity="0.55" />
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="360" fill="url(#bg1)" />
+                <g stroke="#3f41ff" stroke-opacity="0.1" stroke-width="1">
+                  <line x1="80" y1="0" x2="80" y2="360" />
+                  <line x1="200" y1="0" x2="200" y2="360" />
+                  <line x1="320" y1="0" x2="320" y2="360" />
+                  <line x1="440" y1="0" x2="440" y2="360" />
+                  <line x1="560" y1="0" x2="560" y2="360" />
+                  <line x1="0" y1="90" x2="640" y2="90" />
+                  <line x1="0" y1="180" x2="640" y2="180" />
+                  <line x1="0" y1="270" x2="640" y2="270" />
+                </g>
+                <!-- Connecting paths -->
+                <path d="M168 180 C235 180, 235 112, 305 112" fill="none" stroke="#3f41ff" stroke-opacity="0.45" stroke-width="2" />
+                <path d="M168 180 C235 180, 235 248, 305 248" fill="none" stroke="#3f41ff" stroke-opacity="0.45" stroke-width="2" />
+                <path d="M405 112 C455 112, 455 180, 495 180" fill="none" stroke="#3f41ff" stroke-opacity="0.45" stroke-width="2" />
+                <path d="M405 248 C455 248, 455 180, 495 180" fill="none" stroke="#3f41ff" stroke-opacity="0.45" stroke-width="2" />
+                <!-- Glass nodes -->
+                <rect x="86" y="142" width="84" height="76" rx="14" fill="url(#glass1)" stroke="#3f41ff" stroke-opacity="0.22" />
+                <circle cx="128" cy="180" r="14" fill="url(#indigo1)" />
+                <rect x="304" y="76" width="102" height="72" rx="14" fill="url(#glass1)" stroke="#3f41ff" stroke-opacity="0.25" />
+                <rect x="324" y="102" width="62" height="8" rx="4" fill="#3f41ff" fill-opacity="0.35" />
+                <rect x="324" y="118" width="42" height="8" rx="4" fill="#3f41ff" fill-opacity="0.18" />
+                <rect x="304" y="212" width="102" height="72" rx="14" fill="url(#glass1)" stroke="#3f41ff" stroke-opacity="0.25" />
+                <rect x="324" y="238" width="56" height="8" rx="4" fill="#3f41ff" fill-opacity="0.35" />
+                <rect x="324" y="254" width="38" height="8" rx="4" fill="#3f41ff" fill-opacity="0.18" />
+                <rect x="494" y="142" width="68" height="76" rx="14" fill="url(#indigo1)" />
+                <circle cx="528" cy="180" r="12" fill="#ffffff" fill-opacity="0.9" />
+              </svg>
+            </div>
+            <div class="post-featured-body">
+              <div class="post-meta-row">
+                <span class="category-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                    <path d="M10 6.5h4M17.5 10v4" />
+                  </svg>
+                </span>
+                <span class="category-kicker">AI SYSTEMS</span>
+              </div>
+              <h2 class="post-featured-title">멀티 에이전트 워크플로우에서 실패 복구와 상태 격리 설계하기</h2>
+              <p class="post-featured-excerpt">
+                장기 실행 에이전트 파이프라인에서 부분 실패가 전체 작업을 오염시키지 않도록 체크포인트, 멱등적 재시도, 경량 상태 머신을 설계하고 측정한 기록입니다.
+              </p>
+            </div>
+          </a>
+        </article>
+
+        <!-- Featured Card 2 -->
+        <article class="post-featured-card">
+          <a class="post-featured-link" href="notes/editorial-design-system.html">
+            <div class="post-featured-media" aria-hidden="true">
+              <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f9fafc" />
+                    <stop offset="100%" stop-color="#eceeff" />
+                  </linearGradient>
+                  <linearGradient id="prism" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#3f41ff" stop-opacity="0.82" />
+                    <stop offset="100%" stop-color="#a5acff" stop-opacity="0.22" />
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="360" fill="url(#bg2)" />
+                <!-- Editorial layout wireframe -->
+                <rect x="112" y="54" width="416" height="252" rx="16" fill="#ffffff" fill-opacity="0.88" stroke="#3f41ff" stroke-opacity="0.18" />
+                <line x1="112" y1="102" x2="528" y2="102" stroke="#111111" stroke-opacity="0.08" />
+                <circle cx="138" cy="78" r="5" fill="#3f41ff" fill-opacity="0.55" />
+                <rect x="154" y="74" width="68" height="8" rx="4" fill="#111111" fill-opacity="0.14" />
+                <rect x="458" y="74" width="44" height="8" rx="4" fill="#3f41ff" fill-opacity="0.3" />
+                <!-- Columns -->
+                <rect x="140" y="128" width="96" height="148" rx="10" fill="#f4f5ff" stroke="#3f41ff" stroke-opacity="0.16" />
+                <rect x="156" y="148" width="52" height="6" rx="3" fill="#3f41ff" fill-opacity="0.45" />
+                <rect x="156" y="166" width="64" height="6" rx="3" fill="#111111" fill-opacity="0.12" />
+                <rect x="156" y="182" width="48" height="6" rx="3" fill="#111111" fill-opacity="0.12" />
+                <rect x="156" y="198" width="58" height="6" rx="3" fill="#111111" fill-opacity="0.12" />
+                <!-- Main editorial card -->
+                <rect x="256" y="128" width="244" height="68" rx="10" fill="url(#prism)" />
+                <rect x="256" y="212" width="114" height="64" rx="10" fill="#f8f9fc" stroke="#111111" stroke-opacity="0.09" />
+                <rect x="386" y="212" width="114" height="64" rx="10" fill="#f8f9fc" stroke="#111111" stroke-opacity="0.09" />
+              </svg>
+            </div>
+            <div class="post-featured-body">
+              <div class="post-meta-row">
+                <span class="category-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 6h16M4 12h10M4 18h14" />
+                  </svg>
+                </span>
+                <span class="category-kicker">DESIGN SYSTEM</span>
+              </div>
+              <h2 class="post-featured-title">읽기 경험에 집중한 에디토리얼 포트폴리오 디자인 토큰 구축기</h2>
+              <p class="post-featured-excerpt">
+                시각적 장식을 덜어내고 타이포그래피 스케일, 여백 리듬, 시맨틱 컬러 토큰만으로 라이트·다크 모드를 일관되게 유지하는 방법을 정리했습니다.
+              </p>
+            </div>
+          </a>
+        </article>
+      </div>
+
+      <!-- Minimal Filter Toolbar -->
+      <div class="stream-toolbar">
+        <span class="stream-heading">Archive &amp; Notes</span>
+        <div class="filter-pills" role="group" aria-label="카테고리 필터">
+          <button class="filter-pill is-active" type="button" data-filter="all">All</button>
+          <button class="filter-pill" type="button" data-filter="ai-systems">AI Systems</button>
+          <button class="filter-pill" type="button" data-filter="engineering">Engineering</button>
+          <button class="filter-pill" type="button" data-filter="design">Design</button>
+        </div>
+      </div>
+
+      <!-- Chronological Research / Project Stream -->
+      <ol class="post-stream">
+        <li class="post-stream-item" data-category="engineering">
+          <a class="post-stream-link" href="notes/agent-orchestration.html">
+            <span class="category-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 9l3 3-3 3m5 0h3" />
+                <rect x="3" y="4" width="18" height="16" rx="2.5" />
+              </svg>
+            </span>
+            <div class="post-stream-meta">
+              <span class="category-kicker">ENGINEERING</span>
+              <time class="post-stream-date" datetime="2026-11">2026.11</time>
+            </div>
+            <h3 class="post-stream-title">스트리밍 응답 환경에서 레이턴시 체감 속도를 절반으로 줄인 UI 패턴</h3>
+            <p class="post-stream-excerpt">
+              토큰 스트리밍 중 발생하는 레이아웃 시프트와 스크롤 점프를 제거하고, 점진적 마크다운 파싱으로 60fps 렌더링을 유지한 실험 노트입니다.
+            </p>
+          </a>
+        </li>
+
+        <li class="post-stream-item" data-category="ai-systems">
+          <a class="post-stream-link" href="notes/agent-orchestration.html">
+            <span class="category-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" />
+              </svg>
+            </span>
+            <div class="post-stream-meta">
+              <span class="category-kicker">AI SYSTEMS</span>
+              <time class="post-stream-date" datetime="2026-09">2026.09</time>
+            </div>
+            <h3 class="post-stream-title">Tool-Use 평가 벤치마크 구축: 프롬프트 변경이 회귀를 일으키는지 자동 검증하기</h3>
+            <p class="post-stream-excerpt">
+              실제 서비스 로그에서 뽑아낸 120개의 엣지 케이스로 함수 호출 정확도와 스키마 준수율을 CI 단계에서 회귀 테스트하는 경량 하네스를 만들었습니다.
+            </p>
+          </a>
+        </li>
+
+        <li class="post-stream-item" data-category="design">
+          <a class="post-stream-link" href="notes/editorial-design-system.html">
+            <span class="category-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+                <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+              </svg>
+            </span>
+            <div class="post-stream-meta">
+              <span class="category-kicker">DESIGN SYSTEM</span>
+              <time class="post-stream-date" datetime="2026-07">2026.07</time>
+            </div>
+            <h3 class="post-stream-title">한글·영문 혼용 기술 문서의 행간과 자간 밸런스 맞추기</h3>
+            <p class="post-stream-excerpt">
+              Sora·Plus Jakarta Sans와 Pretendard를 함께 쓸 때 발생하는 베이스라인 미세 어긋남과 optical sizing 차이를 CSS 변수로 보정한 기록입니다.
+            </p>
+          </a>
+        </li>
+
+        <li class="post-stream-item" data-category="engineering">
+          <a class="post-stream-link" href="notes/agent-orchestration.html">
+            <span class="category-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="6" rx="7" ry="3" />
+                <path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6" />
+                <path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" />
+              </svg>
+            </span>
+            <div class="post-stream-meta">
+              <span class="category-kicker">ENGINEERING</span>
+              <time class="post-stream-date" datetime="2026-05">2026.05</time>
+            </div>
+            <h3 class="post-stream-title">SQLite + 로컬 벡터 인덱스로 오프라인 개인 지식 검색기 만들기</h3>
+            <p class="post-stream-excerpt">
+              외부 서버 없이 수천 개의 마크다운 노트에서 하이브리드(BM25 + 임베딩) 검색을 30ms 이내로 응답하게 만든 아키텍처와 벤치마크입니다.
+            </p>
+          </a>
+        </li>
+
+        <li class="post-stream-item" data-category="ai-systems">
+          <a class="post-stream-link" href="notes/editorial-design-system.html">
+            <span class="category-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6M8 13h8M8 17h5" />
+              </svg>
+            </span>
+            <div class="post-stream-meta">
+              <span class="category-kicker">AI SYSTEMS</span>
+              <time class="post-stream-date" datetime="2026-02">2026.02</time>
+            </div>
+            <h3 class="post-stream-title">긴 컨텍스트 요약에서 정보 손실을 줄이는 계층적 청킹 실험</h3>
+            <p class="post-stream-excerpt">
+              문서 구조(헤딩·표·코드)를 보존한 의미 단위 청킹과 단순 고정 토큰 분할의 요약 충실도를 비교 평가한 결과를 공유합니다.
+            </p>
+          </a>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <a class="back-to-top" href="#top">↑ BACK TO TOP</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
